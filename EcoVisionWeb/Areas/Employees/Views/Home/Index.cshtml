@@ -1,0 +1,24 @@
+﻿@model IEnumerable<EcoVisionWeb.ClassesModel.Survey>
+
+@{
+    ViewData["Title"] = "Surveys";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Available Surveys</h2>
+
+    <div class="row">
+        @foreach (var survey in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@survey.Title</h5>
+                        <p class="card-text">Created on: @survey.CreatedDate.ToShortDateString()</p>
+                        <a href="@Url.Action("SurveyForm", new { surveyId = survey.Id })" class="btn btn-primary btn-block">Start Survey</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

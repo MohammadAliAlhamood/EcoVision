@@ -1,0 +1,51 @@
+﻿@model Dictionary<string, double>
+
+@{
+    ViewData["Title"] = "Survey Analysis Results";
+}
+
+<h2 class="text-center my-4">Survey Analysis Results</h2>
+
+<div class="container">
+    <!-- شريط البحث عن مشارك معين -->
+    <div class="row mb-3">
+        <div class="col-md-4 offset-md-8">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search by Respondent Name..." />
+        </div>
+    </div>
+
+    <!-- جدول النتائج -->
+    <table class="table table-hover table-bordered text-center" id="resultsTable">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">Respondent Name</th>
+                <th scope="col">Sentiment Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var result in Model)
+            {
+                <tr class="@((result.Value >= 0.5) ? "table-success" : (result.Value <= -0.5) ? "table-danger" : "table-warning")">
+                    <td>@result.Key</td>
+                    <td>
+                        <span class="badge @(result.Value > 0 ? "bg-success" : "bg-danger")">
+                            @result.Value.ToString("F2") <!-- يعرض النتيجة مع خانتين عشريتين -->
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- سكريبت JavaScript للبحث -->
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function () {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#resultsTable tbody tr');
+        rows.forEach(row => {
+            let name = row.querySelector('td:first-child').textContent.toLowerCase();
+            row.style.display = name.includes(filter) ? '' : 'none';
+        });
+    });
+</script>

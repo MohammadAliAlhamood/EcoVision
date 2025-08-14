@@ -1,0 +1,43 @@
+﻿@model IEnumerable<EcoVisionWeb.ClassesModel.SurveyResponse>
+@{
+    ViewData["Title"] = "Survey Response List";
+}
+
+<div class="card shadow border-0 my-4">
+    <!-- Card Header -->
+    <div class="card-header bg-dark bg-gradient text-white text-center py-3">
+        <h2 class="text-white">Survey Response List</h2>
+    </div>
+    <div class="card-body p-4">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Respondent</th>
+                    <th>Survey Title</th>
+                    <th>Response Date</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var response in Model)
+                {
+                    <tr>
+                        <td>@response.Respondent.FullName</td>
+                        <td>@response.Survey.Title</td>
+                        <td>@response.ResponseDate.ToString("yyyy-MM-dd")</td>
+                        <td class="text-center">
+                            <a asp-controller="SurveyResponse" asp-action="Details" asp-route-id="@response.Id" class="btn btn-sm btn-info">
+                                <i class="bi bi-eye"></i> View
+                            </a>
+                            <form asp-controller="SurveyResponse" asp-action="Delete" asp-route-id="@response.Id" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this survey response?');">
+                                <button type="submit" class="btn btn-sm btn-danger">
+                                    <i class="bi bi-trash"></i> Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

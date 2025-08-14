@@ -1,0 +1,62 @@
+﻿@model EcoVisionWeb.ClassesModel.ViewModels.QuestionVM
+
+<div class="card shadow border-0 my-4">
+    <div class="card-header bg-dark bg-gradient text-white text-center py-3">
+        <h2 class="mb-0">@(Model.Question.Id != 0 ? "Update" : "Create") Question</h2>
+    </div>
+    <div class="card-body p-4">
+        <form method="post" class="row">
+            <input asp-for="Question.Id" hidden />
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="border p-3 bg-light rounded shadow-sm">
+                        <div class="form-floating mb-3">
+                            <input asp-for="Question.Text" class="form-control shadow-sm" placeholder="Enter question text" />
+                            <label asp-for="Question.Text">Question Text</label>
+                            <span asp-validation-for="Question.Text" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="Question.QuestionType" class="form-control shadow-sm" placeholder="Enter question type" />
+                            <label asp-for="Question.QuestionType">Question Type</label>
+                            <span asp-validation-for="Question.QuestionType" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <select asp-for="Question.SurveyId" asp-items="Model.SurveyList" class="form-select shadow-sm">
+                                <option value="">-- Select Survey --</option>
+                            </select>
+                            <label asp-for="Question.SurveyId">Survey</label>
+                            <span asp-validation-for="Question.SurveyId" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-6 col-md-3">
+                                @if (Model.Question.Id != 0)
+                                {
+                                    <button type="submit" class="btn btn-success form-control shadow-sm">
+                                        <i class="bi bi-pencil-square"></i> Update
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="btn btn-success form-control shadow-sm">
+                                        <i class="bi bi-plus-circle"></i> Create
+                                    </button>
+                                }
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <a asp-controller="Question" asp-action="Index" class="btn btn-outline-secondary form-control shadow-sm">
+                                    <i class="bi bi-arrow-left"></i> Back to List
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

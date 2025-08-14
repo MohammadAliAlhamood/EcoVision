@@ -1,0 +1,61 @@
+﻿@model EcoVisionWeb.ClassesModel.ViewModels.ResponseVM
+@{
+    ViewData["Title"] = Model.Response.Id == 0 ? "Add Response" : "Edit Response";
+}
+
+<div class="card shadow border-0 my-4">
+    <div class="card-header bg-secondary bg-gradient py-3 text-center">
+        <h2 class="text-white">@ViewData["Title"]</h2>
+    </div>
+    <div class="card-body p-4">
+        <form method="post">
+            <input asp-for="Response.Id" hidden />
+
+            <div class="form-floating py-2">
+                <select asp-for="Response.QuestionId" class="form-select border-0 shadow" asp-items="Model.QuestionList">
+                    <option value="">Select Question</option>
+                </select>
+                <label asp-for="Response.QuestionId">Question</label>
+                <span asp-validation-for="Response.QuestionId" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating py-2">
+                <select asp-for="Response.RespondentId" class="form-select border-0 shadow" asp-items="Model.RespondentList">
+                    <option value="">Select Respondent</option>
+                </select>
+                <label asp-for="Response.RespondentId">Respondent</label>
+                <span asp-validation-for="Response.RespondentId" class="text-danger"></span>
+            </div>
+
+            <div class="form-check py-2">
+                <input asp-for="Response.Answer" class="form-check-input" type="checkbox" />
+                <label asp-for="Response.Answer" class="form-check-label">Answer (True/False)</label>
+                <span asp-validation-for="Response.Answer" class="text-danger"></span>
+            </div>
+
+            <div class="row pt-4">
+                <div class="col-6 col-md-3">
+                    <button type="submit" class="btn btn-primary form-control">
+                        @if (Model.Response.Id == 0)
+                        {
+                            <span>Add</span>
+                        }
+                        else
+                        {
+                            <span>Update</span>
+                        }
+                    </button>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a asp-controller="Response" asp-action="Index" class="btn btn-outline-primary border form-control">
+                        Back to List
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

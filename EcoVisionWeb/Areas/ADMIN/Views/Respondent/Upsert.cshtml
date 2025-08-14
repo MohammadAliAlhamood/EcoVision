@@ -1,0 +1,74 @@
+﻿@model EcoVisionWeb.ClassesModel.Respondent
+
+<div class="card shadow border-0 my-4">
+    <div class="card-header bg-dark bg-gradient text-white text-center py-3">
+        <h2 class="mb-0">@(Model.Id != 0 ? "Update" : "Add") Respondent</h2>
+    </div>
+    <div class="card-body p-4">
+        <form method="post" class="row">
+            <input asp-for="Id" hidden />
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="border p-4 bg-light rounded shadow-sm">
+                        <div class="form-floating mb-3">
+                            <input asp-for="FullName" class="form-control shadow-sm" placeholder="Enter full name" />
+                            <label asp-for="FullName">Full Name</label>
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="Category" class="form-control shadow-sm" placeholder="Enter category" />
+                            <label asp-for="Category">Category</label>
+                            <span asp-validation-for="Category" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="Age" type="number" class="form-control shadow-sm" placeholder="Enter age" />
+                            <label asp-for="Age">Age</label>
+                            <span asp-validation-for="Age" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <select asp-for="Gender" class="form-select shadow-sm">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                            <label asp-for="Gender">Gender</label>
+                            <span asp-validation-for="Gender" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="EmploymentType" class="form-control shadow-sm" placeholder="Enter employment type" />
+                            <label asp-for="EmploymentType">Employment Type</label>
+                            <span asp-validation-for="EmploymentType" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-6 col-md-3">
+                                @if (Model.Id != 0)
+                                {
+                                    <button type="submit" class="btn btn-success form-control shadow-sm">
+                                        <i class="bi bi-pencil-square"></i> Update
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="btn btn-success form-control shadow-sm">
+                                        <i class="bi bi-plus-circle"></i> Add
+                                    </button>
+                                }
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <a asp-controller="Respondent" asp-action="Index" class="btn btn-outline-secondary form-control shadow-sm">
+                                    <i class="bi bi-arrow-left"></i> Back to List
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

@@ -1,0 +1,124 @@
+﻿@model EcoVisionWeb.ClassesModel.ViewModels.AdvancedSurveyStatisticsViewModel
+
+<div class="container mt-4">
+    <h1 class="mb-4">Advanced Survey Statistics</h1>
+
+    <!-- إجمالي عدد المجيبين -->
+    <div class="mb-5">
+        <h3>Total Respondents: @Model.TotalRespondents</h3>
+    </div>
+
+    <!-- إحصائيات الاستبيانات -->
+    <div class="mb-5">
+        <h3>Survey Statistics</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Survey Title</th>
+                    <th>Total Respondents</th>
+                    <th>Success Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var stat in Model.SurveyStats)
+                {
+                    <tr>
+                        <td>@stat.SurveyTitle</td>
+                        <td>@stat.TotalRespondents</td>
+                        <td>@stat.SuccessRate</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- توجهات السوق حسب الجنس -->
+    <div class="mb-5">
+        <h3>Gender Trends</h3>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Gender</th>
+                    <th>Respondent Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var trend in Model.GenderTrends)
+                {
+                    <tr>
+                        <td>@trend.Category</td>
+                        <td>@trend.RespondentCount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- توجهات السوق حسب الفئة العمرية -->
+    <div class="mb-5">
+        <h3>Age Trends</h3>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Age Range</th>
+                    <th>Respondent Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var trend in Model.AgeTrends)
+                {
+                    <tr>
+                        <td>@trend.Category</td>
+                        <td>@trend.RespondentCount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- توجهات السوق حسب نوع التوظيف -->
+    <div class="mb-5">
+        <h3>Employment Type Trends</h3>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Employment Type</th>
+                    <th>Respondent Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var trend in Model.EmploymentTrends)
+                {
+                    <tr>
+                        <td>@trend.Category</td>
+                        <td>@trend.RespondentCount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- توزيع الإجابات على الأسئلة -->
+    <div class="mb-5">
+        <h3>Question Answer Distribution</h3>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Question</th>
+                    <th>Yes Count</th>
+                    <th>No Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var distribution in Model.QuestionAnswerDistribution)
+                {
+                    <tr>
+                        <td>@distribution.QuestionText</td>
+                        <td>@distribution.YesCount</td>
+                        <td>@distribution.NoCount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

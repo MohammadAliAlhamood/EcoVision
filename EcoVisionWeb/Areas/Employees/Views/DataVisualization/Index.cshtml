@@ -1,0 +1,89 @@
+﻿@model EcoVisionWeb.ClassesModel.ViewModels.SurveyStatisticsViewModel
+
+@{
+    ViewData["Title"] = "Survey Statistics";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Survey Data Visualization</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Total Respondents</h5>
+                    <p class="display-4">@Model.TotalRespondents</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Survey Performance</h5>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Survey Title</th>
+                                <th>Respondents</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var survey in Model.SurveyStats)
+                            {
+                                <tr>
+                                    <td>@survey.SurveyTitle</td>
+                                    <td>@survey.TotalRespondents</td>
+                                    <td>
+                                        <span class="badge @(survey.SuccessRate == "Successful" ? "bg-success" : "bg-warning")">
+                                            @survey.SuccessRate
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Market Trends by Employment Type</h5>
+                    <div id="market-trends-chart" style="height: 400px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js Script -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Market Trends Chart
+    const marketTrendsCtx = document.getElementById('market-trends-chart').getContext('2d');
+    const marketTrendsData = {
+        labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.MarketTrends.Select(t => t.Category))),
+        datasets: [{
+            label: 'Respondents',
+            data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.MarketTrends.Select(t => t.RespondentCount))),
+            backgroundColor: ['#4caf50', '#2196f3', '#ff9800', '#f44336'],
+            borderWidth: 1
+        }]
+    };
+    new Chart(marketTrendsCtx, {
+        type: 'bar',
+        data: marketTrendsData,
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
